@@ -68,7 +68,7 @@ public class LoggingFilter implements Filter {
         if (r.getMethod().equals("POST")) {
             if (chemin.equals("/login")) return "CONNEXION";
             if ("delete".equals(r.getParameter("action"))) return "SUPPRESSION";
-            if ("password".equals(r.getParameter("action"))) return "CHANGEMENT_MOT_DE_PASSE";
+            if (chemin.equals("/profil") || "password".equals(r.getParameter("action"))) return "CHANGEMENT_MOT_DE_PASSE";
             String id = r.getParameter("id");
             return id == null || id.isEmpty() ? "AJOUT" : "MODIFICATION";
         }
